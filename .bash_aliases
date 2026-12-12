@@ -97,4 +97,14 @@ function tarcode () {
 	tar -czvf $@.tgz  --exclude \*~ --exclude \*.o --exclude \*.exe  --exclude \*.d --exclude \*.dll --exclude \*.root --exclude \*.\*ps --exclude \*.gif --exclude \*.tgz --exclude \*root.\? *
 }
 
-. scripts/dirstack/aliases.bash
+if [ -n "${ZSH_VERSION:-}" ]; then
+    linuxscripts_alias_file=${(%):-%x}
+else
+    linuxscripts_alias_file=${BASH_SOURCE[0]}
+fi
+
+if ! source "$(dirname -- "$linuxscripts_alias_file")/dirstack/aliases.bash"; then
+    unset linuxscripts_alias_file
+    return 1
+fi
+unset linuxscripts_alias_file
